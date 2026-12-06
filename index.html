@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorriso — Cafe, Gelato & More</title>
+<title>Sorriso — A Visual Journey</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --cream: #f8f5ef;
   --dark: #29251f;
   --orange: #b75d35;
-  --muted: #82796e;
-  --white: #fffdf9;
+  --muted: #81796f;
+  --line: #ded6ca;
 }
 
 * {
@@ -36,43 +36,40 @@ body {
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 img {
   display: block;
   width: 100%;
+  height: 100%;
   object-fit: cover;
-}
-
-button {
-  font-family: inherit;
 }
 
 /* NAVIGATION */
 
-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  padding: 25px 7%;
-  color: white;
-}
-
-.navbar {
+.site-header {
+  height: 90px;
+  padding: 0 7%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+  position: relative;
+  z-index: 10;
 }
 
 .logo {
   font-family: 'Playfair Display', serif;
   font-size: 34px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   font-weight: 600;
+}
+
+.logo span {
+  color: var(--orange);
 }
 
 .nav-links {
@@ -80,432 +77,375 @@ header {
   align-items: center;
   gap: 35px;
   list-style: none;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
 }
 
 .nav-links a {
-  transition: .3s;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  transition: color .3s;
 }
 
 .nav-links a:hover {
-  color: #e9b08e;
-}
-
-.nav-button {
-  border: 1px solid rgba(255,255,255,.8);
-  padding: 13px 25px;
-  border-radius: 30px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: .3s;
-}
-
-.nav-button:hover {
-  background: white;
-  color: var(--dark);
-}
-
-/* HERO */
-
-.hero {
-  height: 100vh;
-  min-height: 650px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-  background:
-    linear-gradient(rgba(20,17,14,.35),rgba(20,17,14,.48)),
-    url('https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_980,h_490,al_c,q_85/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg')
-    center/cover no-repeat;
-}
-
-.hero-content {
-  max-width: 900px;
-  padding: 30px;
-  animation: fadeUp 1.2s ease;
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 7vw, 92px);
-  font-weight: 400;
-  line-height: 1.08;
-  margin-bottom: 25px;
-}
-
-.hero p {
-  font-size: 15px;
-  letter-spacing: 1px;
-  margin-bottom: 38px;
-}
-
-.primary-button {
-  display: inline-block;
-  background: var(--orange);
-  color: white;
-  padding: 17px 34px;
-  border-radius: 40px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: .3s;
-}
-
-.primary-button:hover {
-  background: #8f4225;
-  transform: translateY(-3px);
-}
-
-/* MARQUEE */
-
-.marquee {
-  overflow: hidden;
-  background: var(--orange);
-  color: white;
-  padding: 17px 0;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: inline-block;
-  animation: marquee 28s linear infinite;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  letter-spacing: 3px;
-}
-
-.marquee-track span {
-  margin: 0 35px;
-}
-
-/* INTRO */
-
-.intro {
-  padding: 130px 10%;
-  text-align: center;
-}
-
-.section-label {
   color: var(--orange);
-  text-transform: uppercase;
-  letter-spacing: 3px;
+}
+
+.nav-cta {
+  border: 1px solid var(--dark);
+  padding: 13px 23px;
+  border-radius: 30px;
   font-size: 10px;
-  margin-bottom: 22px;
-}
-
-.intro h2,
-.section-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 5vw, 65px);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.intro h2 span {
-  color: var(--orange);
-  font-style: italic;
-}
-
-.intro-text {
-  max-width: 680px;
-  margin: 30px auto 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2;
-}
-
-/* FEATURE */
-
-.feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 650px;
-}
-
-.feature-image {
-  min-height: 550px;
-}
-
-.feature-image img {
-  height: 100%;
-}
-
-.feature-content {
-  background: #eee6da;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 12%;
-}
-
-.feature-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 4vw, 60px);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 25px;
-}
-
-.feature-content p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2;
-  margin-bottom: 30px;
-}
-
-.text-link {
-  color: var(--orange);
   text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 2px;
-  border-bottom: 1px solid var(--orange);
-  padding-bottom: 8px;
-  width: fit-content;
-}
-
-/* GELATO */
-
-.gelato {
-  padding: 120px 8%;
-  text-align: center;
-}
-
-.gelato-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 25px;
-  margin-top: 65px;
-}
-
-.gelato-card {
-  position: relative;
-  overflow: hidden;
-  height: 430px;
-}
-
-.gelato-card img {
-  height: 100%;
-  transition: transform .7s;
-}
-
-.gelato-card:hover img {
-  transform: scale(1.08);
-}
-
-.gelato-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 45%,rgba(0,0,0,.65));
-}
-
-.gelato-card h3 {
-  position: absolute;
-  z-index: 2;
-  bottom: 30px;
-  left: 25px;
-  color: white;
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 400;
-}
-
-/* MENU */
-
-.menu-section {
-  background: var(--white);
-  padding: 120px 8%;
-  text-align: center;
-}
-
-.menu-categories {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin: 35px 0 60px;
-}
-
-.menu-categories a {
-  border: 1px solid #ded5c9;
-  padding: 11px 20px;
-  border-radius: 30px;
-  font-size: 11px;
-  color: var(--muted);
+  letter-spacing: 1.5px;
   transition: .3s;
 }
 
-.menu-categories a:hover {
+.nav-cta:hover {
   background: var(--dark);
   color: white;
 }
 
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 35px;
-  text-align: left;
+/* INTRO */
+
+.gallery-intro {
+  text-align: center;
+  padding: 105px 20px 75px;
 }
 
-.menu-card {
-  background: var(--cream);
-  padding-bottom: 25px;
-  transition: .3s;
-}
-
-.menu-card:hover {
-  transform: translateY(-7px);
-}
-
-.menu-card img {
-  height: 250px;
-}
-
-.menu-info {
-  padding: 22px 22px 0;
-}
-
-.menu-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 500;
-  margin-bottom: 9px;
-}
-
-.menu-info p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  min-height: 40px;
-}
-
-.price {
+.eyebrow {
   color: var(--orange);
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 16px;
-}
-
-/* STORY */
-
-.story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 80px;
-  padding: 130px 10%;
-}
-
-.story-image {
-  height: 570px;
-}
-
-.story-image img {
-  height: 100%;
-}
-
-.story-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 5vw, 65px);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 25px;
-}
-
-.story-content p {
-  color: var(--muted);
-  line-height: 2;
-  font-size: 14px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
   margin-bottom: 22px;
 }
 
-/* EXPERIENCE */
+.gallery-intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(60px, 9vw, 115px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -3px;
+}
 
-.experience {
-  padding: 110px 8%;
-  background: #e9dfd2;
+.gallery-intro h1 em {
+  color: var(--orange);
+  font-weight: 400;
+}
+
+.gallery-intro p {
+  max-width: 510px;
+  margin: 27px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* GALLERY TOP */
+
+.gallery-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7% 25px;
+}
+
+.gallery-top span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gallery-top .gallery-count {
+  color: var(--orange);
+}
+
+/* GALLERY GRID */
+
+.gallery-wrapper {
+  padding: 0 5%;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 75px;
+  gap: 15px;
+}
+
+/* EACH PHOTO */
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background: #e7ded2;
+  isolation: isolate;
+}
+
+.gallery-item img {
+  transition: transform 1s cubic-bezier(.2,.7,.2,1),
+              filter .7s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(25,20,16,.72),
+    rgba(25,20,16,0) 65%
+  );
+  opacity: .75;
+  transition: opacity .5s;
+  z-index: 1;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-caption {
+  position: absolute;
+  z-index: 2;
+  left: 25px;
+  right: 20px;
+  bottom: 24px;
+  color: white;
+  transform: translateY(12px);
+  opacity: .85;
+  transition: .5s;
+}
+
+.gallery-item:hover .gallery-caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.gallery-caption small {
+  display: block;
+  color: #e5b99d;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.gallery-caption h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 2vw, 29px);
+  font-weight: 400;
+}
+
+/* ASYMMETRIC LAYOUT */
+
+.item-1 {
+  grid-column: span 7;
+  grid-row: span 6;
+}
+
+.item-2 {
+  grid-column: span 5;
+  grid-row: span 4;
+}
+
+.item-3 {
+  grid-column: span 5;
+  grid-row: span 5;
+}
+
+.item-4 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-5 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-6 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-7 {
+  grid-column: span 8;
+  grid-row: span 6;
+}
+
+.item-8 {
+  grid-column: span 4;
+  grid-row: span 6;
+}
+
+.item-9 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-10 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-11 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+.item-12 {
+  grid-column: span 6;
+  grid-row: span 6;
+}
+
+.item-13 {
+  grid-column: span 6;
+  grid-row: span 6;
+}
+
+.item-14 {
+  grid-column: span 3;
+  grid-row: span 5;
+}
+
+.item-15 {
+  grid-column: span 5;
+  grid-row: span 5;
+}
+
+.item-16 {
+  grid-column: span 4;
+  grid-row: span 5;
+}
+
+/* SMALL NUMBER */
+
+.photo-number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: .8;
+}
+
+/* INSTAGRAM */
+
+.instagram-section {
+  padding: 125px 7%;
   text-align: center;
 }
 
-.experience-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 50px;
-  margin-top: 65px;
-}
-
-.experience-item {
-  padding: 20px;
-}
-
-.experience-item .number {
-  font-family: 'Playfair Display', serif;
-  font-size: 45px;
-  color: var(--orange);
+.instagram-section .eyebrow {
   margin-bottom: 20px;
 }
 
-.experience-item h3 {
+.instagram-section h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 25px;
+  font-size: clamp(38px, 5vw, 65px);
   font-weight: 400;
-  margin-bottom: 15px;
 }
 
-.experience-item p {
+.instagram-section h2 span {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.instagram-section p {
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.9;
+  margin: 22px 0 30px;
 }
 
-/* LOCATIONS */
-
-.locations {
-  padding: 120px 8%;
-  text-align: center;
-}
-
-.locations-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 25px;
-  margin-top: 60px;
-}
-
-.location-card {
-  padding: 30px 15px;
-  border: 1px solid #e5dbcf;
+.instagram-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--orange);
+  color: var(--orange);
+  padding-bottom: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
   transition: .3s;
 }
 
-.location-card:hover {
-  background: #eee6da;
+.instagram-link:hover {
+  letter-spacing: 3px;
 }
 
-.location-card h3 {
+/* VISIT SECTION */
+
+.visit-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 550px;
+  background: #eae1d6;
+}
+
+.visit-image {
+  min-height: 450px;
+  overflow: hidden;
+}
+
+.visit-image img {
+  transition: transform 1s;
+}
+
+.visit-image:hover img {
+  transform: scale(1.04);
+}
+
+.visit-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12%;
+}
+
+.visit-content h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 22px;
+  font-size: clamp(45px, 5vw, 68px);
   font-weight: 400;
-  margin-bottom: 12px;
+  line-height: 1.08;
+  margin-bottom: 23px;
 }
 
-.location-card p {
+.visit-content h2 em {
+  color: var(--orange);
+  font-weight: 400;
+}
+
+.visit-content p {
+  max-width: 400px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+.visit-button {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  padding: 16px 27px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  transition: .3s;
+}
+
+.visit-button:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
 }
 
 /* FOOTER */
@@ -513,10 +453,10 @@ header {
 footer {
   background: #29251f;
   color: white;
-  padding: 80px 8% 30px;
+  padding: 75px 7% 30px;
 }
 
-.footer-top {
+.footer-main {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 60px;
@@ -525,31 +465,36 @@ footer {
 
 .footer-logo {
   font-family: 'Playfair Display', serif;
-  font-size: 50px;
+  font-size: 45px;
   letter-spacing: 4px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-.footer-description {
-  color: #b9afa3;
-  max-width: 350px;
-  font-size: 13px;
+.footer-logo span {
+  color: #c77b54;
+}
+
+.footer-about {
+  max-width: 330px;
+  color: #b8aea2;
+  font-size: 12px;
   line-height: 2;
 }
 
 .footer-column h4 {
-  text-transform: uppercase;
+  font-size: 10px;
   letter-spacing: 2px;
-  font-size: 11px;
-  margin-bottom: 25px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
 }
 
 .footer-column a,
 .footer-column p {
   display: block;
-  color: #b9afa3;
-  font-size: 13px;
+  color: #b8aea2;
+  font-size: 12px;
   margin-bottom: 15px;
+  transition: color .3s;
 }
 
 .footer-column a:hover {
@@ -557,22 +502,18 @@ footer {
 }
 
 .footer-bottom {
-  border-top: 1px solid #514a41;
-  padding-top: 25px;
+  border-top: 1px solid #514a42;
+  padding-top: 23px;
   display: flex;
   justify-content: space-between;
   color: #a99f93;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: .5px;
 }
 
-/* ANIMATIONS */
+/* ANIMATION */
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes fadeUp {
+@keyframes appear {
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -583,36 +524,57 @@ footer {
   }
 }
 
-/* MOBILE */
+.gallery-intro,
+.gallery-top,
+.gallery-grid {
+  animation: appear 1s ease both;
+}
+
+.gallery-grid {
+  animation-delay: .15s;
+}
+
+/* RESPONSIVE */
 
 @media(max-width: 900px) {
+  .site-header {
+    padding: 0 5%;
+  }
+
   .nav-links {
-    gap: 15px;
-    font-size: 10px;
+    gap: 17px;
   }
 
-  .feature,
-  .story {
-    grid-template-columns: 1fr;
+  .nav-links a {
+    font-size: 9px;
   }
 
-  .gelato-grid,
-  .menu-grid {
-    grid-template-columns: repeat(2,1fr);
+  .gallery-grid {
+    grid-auto-rows: 60px;
+    gap: 10px;
   }
 
-  .locations-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .story {
-    gap: 40px;
-  }
+  .item-1 { grid-column: span 7; }
+  .item-2 { grid-column: span 5; }
+  .item-3 { grid-column: span 6; }
+  .item-4 { grid-column: span 6; }
+  .item-5 { grid-column: span 6; }
+  .item-6 { grid-column: span 6; }
+  .item-7 { grid-column: span 7; }
+  .item-8 { grid-column: span 5; }
+  .item-9,
+  .item-10,
+  .item-11 { grid-column: span 4; }
+  .item-12,
+  .item-13 { grid-column: span 6; }
+  .item-14 { grid-column: span 4; }
+  .item-15 { grid-column: span 4; }
+  .item-16 { grid-column: span 4; }
 }
 
 @media(max-width: 600px) {
-  header {
-    padding: 20px 6%;
+  .site-header {
+    height: 75px;
   }
 
   .logo {
@@ -623,53 +585,83 @@ footer {
     display: none;
   }
 
-  .nav-button {
-    padding: 10px 15px;
+  .nav-cta {
+    padding: 11px 16px;
+    font-size: 9px;
   }
 
-  .hero {
-    min-height: 600px;
+  .gallery-intro {
+    padding: 85px 20px 55px;
   }
 
-  .intro,
-  .gelato,
-  .menu-section,
-  .locations {
-    padding: 80px 6%;
+  .gallery-intro h1 {
+    font-size: 62px;
+    letter-spacing: -2px;
   }
 
-  .feature-content {
-    padding: 65px 8%;
+  .gallery-top {
+    padding: 0 6% 20px;
   }
 
-  .gelato-grid,
-  .menu-grid,
-  .experience-grid,
-  .locations-grid {
+  .gallery-wrapper {
+    padding: 0 4%;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+    gap: 9px;
+  }
+
+  .gallery-item {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+
+  .item-1,
+  .item-7,
+  .item-12,
+  .item-13 {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+  }
+
+  .gallery-caption {
+    left: 14px;
+    bottom: 15px;
+  }
+
+  .gallery-caption h3 {
+    font-size: 21px;
+  }
+
+  .gallery-caption small {
+    font-size: 8px;
+  }
+
+  .photo-number {
+    top: 12px;
+    left: 13px;
+  }
+
+  .instagram-section {
+    padding: 90px 7%;
+  }
+
+  .visit-section {
     grid-template-columns: 1fr;
   }
 
-  .gelato-card {
-    height: 380px;
+  .visit-image {
+    min-height: 330px;
   }
 
-  .menu-card img {
-    height: 260px;
+  .visit-content {
+    padding: 65px 8%;
   }
 
-  .story {
-    padding: 80px 7%;
-  }
-
-  .story-image {
-    height: 400px;
-  }
-
-  .experience {
-    padding: 80px 6%;
-  }
-
-  .footer-top {
+  .footer-main {
     grid-template-columns: 1fr;
     gap: 35px;
   }
@@ -684,324 +676,290 @@ footer {
 
 <body>
 
-<header>
-  <nav class="navbar">
-    <a href="#" class="logo">SORRISO</a>
+<header class="site-header">
+  <a href="#" class="logo">SORRISO<span>.</span></a>
 
+  <nav>
     <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#story">Our Story</a></li>
-      <li><a href="#gelato">Gelato</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#locations">Locations</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="https://www.sorriso.am/menu">Menu</a></li>
+      <li><a href="https://www.sorriso.am/hy/about">Our Story</a></li>
+      <li><a href="#visit">Visit Us</a></li>
     </ul>
-
-    <a href="https://www.sorriso.am/menu" class="nav-button">Explore Menu</a>
   </nav>
+
+  <a href="https://www.sorriso.am/menu" class="nav-cta">Explore Menu</a>
 </header>
 
 <main>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Since 2012 · Yerevan, Armenia</div>
-    <h1>Cafe, Gelato and<br>the comfort you need.</h1>
-    <p>A place where every visit feels like a little escape.</p>
-    <a href="#menu" class="primary-button">Discover Sorriso</a>
-  </div>
+<section class="gallery-intro" id="gallery">
+  <div class="eyebrow">A little world of Sorriso</div>
+
+  <h1>A Visual <em>Journey</em></h1>
+
+  <p>
+    A taste of the moments, flavors and little details
+    that make every visit to Sorriso special.
+    Discover our world, one photograph at a time.
+  </p>
 </section>
 
-<div class="marquee">
-  <div class="marquee-track">
-    <span>GOOD FOOD</span> ✦
-    <span>HOMEMADE GELATO</span> ✦
-    <span>FRESH MOMENTS</span> ✦
-    <span>GOOD COFFEE</span> ✦
-    <span>GOOD FOOD</span> ✦
-    <span>HOMEMADE GELATO</span> ✦
-    <span>FRESH MOMENTS</span> ✦
-    <span>GOOD COFFEE</span> ✦
-  </div>
+<div class="gallery-top">
+  <span>Moments at Sorriso</span>
+  <span class="gallery-count">01 — 16 / Gallery</span>
 </div>
 
-<section class="intro">
-  <div class="section-label">Welcome to Sorriso</div>
-  <h2>More than a cafe.<br><span>A feeling.</span></h2>
-  <p class="intro-text">
-    A place where every visit feels like a little escape.
-    Here you can enjoy the finest gelato in town, a thoughtfully
-    tailored menu by our chef, and the comfort of attentive service
-    that makes you feel genuinely welcome — whether you come with
-    family or simply for a quiet moment alone.
-  </p>
+<section class="gallery-wrapper">
+  <div class="gallery-grid">
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-1">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg/v1/fill/w_1000,h_1200,al_c,q_85/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg"
+        alt="Sorriso cafe atmosphere">
+      <span class="photo-number">01 / 16</span>
+      <div class="gallery-caption">
+        <small>The Sorriso experience</small>
+        <h3>Moments worth staying for</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/gelato" class="gallery-item item-2">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_1000,h_700,q_85/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg"
+        alt="Sorriso gelato">
+      <span class="photo-number">02 / 16</span>
+      <div class="gallery-caption">
+        <small>Homemade perfection</small>
+        <h3>A world of gelato</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-3">
+      <img
+        src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85"
+        alt="Ice cream dessert">
+      <span class="photo-number">03 / 16</span>
+      <div class="gallery-caption">
+        <small>Sweet discoveries</small>
+        <h3>A little scoop of happiness</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-4">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg/v1/fill/w_900,h_700,q_85/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg"
+        alt="Sorriso takeaway drinks">
+      <span class="photo-number">04 / 16</span>
+      <div class="gallery-caption">
+        <small>Sip & Smile</small>
+        <h3>Signature sips</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-5">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_709bbf86bebf43f998bec4c216749526~mv2.jpg/v1/fill/w_700,h_700,q_85/03df2b_709bbf86bebf43f998bec4c216749526~mv2.jpg"
+        alt="Cottage cheese pancakes">
+      <span class="photo-number">05 / 16</span>
+      <div class="gallery-caption">
+        <small>Slow mornings</small>
+        <h3>Breakfast moments</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-6">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_6618a005359b4f069cbe22f099aa7da6~mv2.jpg/v1/fill/w_700,h_700,q_85/03df2b_6618a005359b4f069cbe22f099aa7da6~mv2.jpg"
+        alt="Berry granola">
+      <span class="photo-number">06 / 16</span>
+      <div class="gallery-caption">
+        <small>Fresh beginnings</small>
+        <h3>Berry & sunshine</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-7">
+      <img
+        src="https://static.wixstatic.com/media/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg/v1/fill/w_1100,h_800,q_85/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg"
+        alt="Sorriso cafe">
+      <span class="photo-number">07 / 16</span>
+      <div class="gallery-caption">
+        <small>Our places</small>
+        <h3>Come in, feel at home</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-8">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85"
+        alt="Coffee shop interior">
+      <span class="photo-number">08 / 16</span>
+      <div class="gallery-caption">
+        <small>Little details</small>
+        <h3>The art of slowing down</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-9">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+        alt="Coffee">
+      <span class="photo-number">09 / 16</span>
+      <div class="gallery-caption">
+        <small>Freshly brewed</small>
+        <h3>Coffee rituals</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-10">
+      <img
+        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
+        alt="Fresh bakery">
+      <span class="photo-number">10 / 16</span>
+      <div class="gallery-caption">
+        <small>Fresh from the oven</small>
+        <h3>Golden mornings</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-11">
+      <img
+        src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=900&q=85"
+        alt="Breakfast plate">
+      <span class="photo-number">11 / 16</span>
+      <div class="gallery-caption">
+        <small>Made to enjoy</small>
+        <h3>Good food, good mood</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/gelato" class="gallery-item item-12">
+      <img
+        src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1000&q=85"
+        alt="Ice cream">
+      <span class="photo-number">12 / 16</span>
+      <div class="gallery-caption">
+        <small>Flavors that satisfy</small>
+        <h3>Every flavor has a story</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-13">
+      <img
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+        alt="Restaurant interior">
+      <span class="photo-number">13 / 16</span>
+      <div class="gallery-caption">
+        <small>Gather together</small>
+        <h3>Where smiles meet</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/menu" class="gallery-item item-14">
+      <img
+        src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
+        alt="Sweet dessert">
+      <span class="photo-number">14 / 16</span>
+      <div class="gallery-caption">
+        <small>Sweet moments</small>
+        <h3>Something sweet</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-15">
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+        alt="Cafe atmosphere">
+      <span class="photo-number">15 / 16</span>
+      <div class="gallery-caption">
+        <small>Everyday escapes</small>
+        <h3>Your favorite little place</h3>
+      </div>
+    </a>
+
+    <a href="https://www.sorriso.am/" class="gallery-item item-16">
+      <img
+        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85"
+        alt="Cafe table">
+      <span class="photo-number">16 / 16</span>
+      <div class="gallery-caption">
+        <small>See you soon</small>
+        <h3>Stay a little longer</h3>
+      </div>
+    </a>
+
+  </div>
 </section>
 
-<section class="feature">
-  <div class="feature-image">
+<section class="instagram-section" id="experience">
+  <div class="eyebrow">Follow the little moments</div>
+  <h2>Life looks better<br><span>with a little Sorriso.</span></h2>
+  <p>
+    Follow our everyday stories, discover new flavors
+    and share your favorite Sorriso moments.
+  </p>
+  <a href="https://www.instagram.com/" class="instagram-link">
+    Follow @sorriso.am →
+  </a>
+</section>
+
+<section class="visit-section" id="visit">
+  <div class="visit-image">
     <img
-      src="https://static.wixstatic.com/media/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg/v1/fill/w_445,h_250,q_85/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg"
-      alt="Sorriso takeaway drinks">
+      src="https://static.wixstatic.com/media/03df2b_44875d185f4d4afd86aae4475a26391f~mv2.jpg/v1/fill/w_1000,h_1000,q_85/8e06dc9f-84b8-4515-9c2d-c41e2b19f66e_edi.jpg"
+      alt="Sorriso">
   </div>
 
-  <div class="feature-content">
-    <div class="section-label">Sip & Smile</div>
-    <h2>A little sweetness in every sip.</h2>
+  <div class="visit-content">
+    <div class="eyebrow">Come and see</div>
+    <h2>Better <em>in person.</em></h2>
     <p>
-      Discover Sorriso's cookie-topped takeaway drinks.
-      Playful coffee creations and raspberry matcha moments,
-      made to brighten your day.
+      Some moments are too good to experience through a screen.
+      Visit Sorriso, enjoy the atmosphere, discover your favorite
+      flavors and make a little time for yourself.
     </p>
-    <a href="https://www.sorriso.am/" class="text-link">Discover More →</a>
-  </div>
-</section>
-
-<section class="gelato" id="gelato">
-  <div class="section-label">Made with love</div>
-  <h2 class="section-heading">A world of gelato.</h2>
-  <p class="intro-text">
-    Gelato made daily in our kitchen. Discover a flavor universe
-    with more than 120 delicious possibilities.
-  </p>
-
-  <div class="gelato-grid">
-    <div class="gelato-card">
-      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Italian gelato">
-      <h3>Classic Flavors</h3>
-    </div>
-
-    <div class="gelato-card">
-      <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85" alt="Ice cream dessert">
-      <h3>Sweet Moments</h3>
-    </div>
-
-    <div class="gelato-card">
-      <img src="https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=900&q=85" alt="Fresh gelato">
-      <h3>Made Fresh Daily</h3>
-    </div>
-  </div>
-</section>
-
-<section class="menu-section" id="menu">
-  <div class="section-label">Taste the difference</div>
-  <h2 class="section-heading">A menu for every mood.</h2>
-  <p class="intro-text">
-    From slow mornings to sweet afternoons, find something
-    special for every moment.
-  </p>
-
-  <div class="menu-categories">
-    <a href="https://www.sorriso.am/menu">Breakfast</a>
-    <a href="https://www.sorriso.am/menu">Appetizer</a>
-    <a href="https://www.sorriso.am/menu">Soup</a>
-    <a href="https://www.sorriso.am/menu">Salad</a>
-    <a href="https://www.sorriso.am/menu">Pasta</a>
-    <a href="https://www.sorriso.am/menu">Pizza</a>
-    <a href="https://www.sorriso.am/menu">Dessert</a>
-  </div>
-
-  <div class="menu-grid">
-
-    <article class="menu-card">
-      <img src="https://static.wixstatic.com/media/03df2b_709bbf86bebf43f998bec4c216749526~mv2.jpg/v1/fill/w_500,h_500,q_85/03df2b_709bbf86bebf43f998bec4c216749526~mv2.jpg" alt="Cottage cheese pancakes">
-      <div class="menu-info">
-        <h3>Cottage Cheese Pancakes</h3>
-        <p>Berry sauce, Greek yogurt.</p>
-        <div class="price">AMD 2,200</div>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://static.wixstatic.com/media/03df2b_6618a005359b4f069cbe22f099aa7da6~mv2.jpg/v1/fill/w_500,h_500,q_85/03df2b_6618a005359b4f069cbe22f099aa7da6~mv2.jpg" alt="Berry granola">
-      <div class="menu-info">
-        <h3>Berry Granola</h3>
-        <p>Banana, raspberry, blueberry, granola.</p>
-        <div class="price">AMD 2,100</div>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=85" alt="French toast">
-      <div class="menu-info">
-        <h3>French Toast</h3>
-        <p>Peach sauce, brioche, cherry puree, Greek yogurt, blueberry.</p>
-        <div class="price">AMD 2,300</div>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="Scramble breakfast">
-      <div class="menu-info">
-        <h3>Scramble with Salmon</h3>
-        <p>Egg, salmon, hollandaise sauce, croissant, arugula.</p>
-        <div class="price">AMD 3,400</div>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="English breakfast">
-      <div class="menu-info">
-        <h3>English Breakfast</h3>
-        <p>Sausage with cheese, bacon, white beans, tomato, baguette.</p>
-        <div class="price">AMD 3,200</div>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=85" alt="Croissant">
-      <div class="menu-info">
-        <h3>Croissant with Nutella</h3>
-        <p>A buttery croissant with a rich chocolate hazelnut filling.</p>
-        <div class="price">AMD 1,300</div>
-      </div>
-    </article>
-
-  </div>
-
-  <br><br>
-  <a href="https://www.sorriso.am/menu" class="primary-button">View Full Menu</a>
-</section>
-
-<section class="story" id="story">
-  <div class="story-image">
-    <img src="https://static.wixstatic.com/media/03df2b_44875d185f4d4afd86aae4475a26391f~mv2.jpg/v1/fill/w_800,h_1000,q_85/8e06dc9f-84b8-4515-9c2d-c41e2b19f66e_edi.jpg" alt="Sorriso cafe story">
-  </div>
-
-  <div class="story-content">
-    <div class="section-label">Where every smile has a story</div>
-    <h2>Since 2012,<br>with love.</h2>
-    <p>
-      Sorriso means “Smile” in Italian. Since 2012, we have been
-      creating more than a cafe — a place in Yerevan to slow down,
-      unwind and enjoy life's simple joys.
-    </p>
-    <p>
-      Inspired by Italy and enriched with Armenian freshness,
-      our story is built around quality, warmth and genuine hospitality.
-    </p>
-    <a href="https://www.sorriso.am/hy/about" class="text-link">Our Story →</a>
-  </div>
-</section>
-
-<section class="experience">
-  <div class="section-label">The Sorriso experience</div>
-  <h2 class="section-heading">Simple joys, made special.</h2>
-
-  <div class="experience-grid">
-    <div class="experience-item">
-      <div class="number">01</div>
-      <h3>Homemade Perfection</h3>
-      <p>
-        Gelato made in-house with carefully selected ingredients
-        and traditional Italian methods.
-      </p>
-    </div>
-
-    <div class="experience-item">
-      <div class="number">02</div>
-      <h3>Flavors That Satisfy</h3>
-      <p>
-        Thoughtfully prepared dishes, generous portions
-        and flavors worth coming back for.
-      </p>
-    </div>
-
-    <div class="experience-item">
-      <div class="number">03</div>
-      <h3>Something for Everyone</h3>
-      <p>
-        Vegan options, meat dishes and choices for guests
-        with different dietary needs.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="locations" id="locations">
-  <div class="section-label">Find your Sorriso</div>
-  <h2 class="section-heading">Come say hello.</h2>
-  <p class="intro-text">
-    Your favorite little escape is closer than you think.
-    Visit us around Yerevan.
-  </p>
-
-  <div class="locations-grid">
-    <div class="location-card">
-      <h3>Northern Avenue</h3>
-      <p>10/5 Northern Avenue<br>+374 99 988 977</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Mashtots</h3>
-      <p>15 Mashtots Avenue<br>+374 98 988 009</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Tamanyan</h3>
-      <p>2a Tamanyan Street<br>+374 43 988 977</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Dalma Garden Mall</h3>
-      <p>3 Tsitsernakaberd Highway<br>+374 91 988 966</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Yerevan Mall</h3>
-      <p>34 Arshakunyats Avenue<br>+374 98 455 833</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Mega Mall</h3>
-      <p>16 Gai Avenue<br>+374 77 955 009</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Yeraz Park</h3>
-      <p>9, 1 Tbilisyan Highway<br>+374 98 311 377</p>
-    </div>
-
-    <div class="location-card">
-      <h3>Erebuni Mall</h3>
-      <p>Yerevan, Armenia<br>+374 93 399 377</p>
-    </div>
+    <a href="https://www.sorriso.am/" class="visit-button">
+      Find your Sorriso →
+    </a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="footer-top">
+  <div class="footer-main">
 
     <div>
-      <div class="footer-logo">SORRISO</div>
-      <p class="footer-description">
+      <div class="footer-logo">SORRISO<span>.</span></div>
+      <p class="footer-about">
         Cafe, Gelato and the comfort you need.
         A place where every visit feels like a little escape.
+        Made with love in Yerevan since 2012.
       </p>
     </div>
 
     <div class="footer-column">
       <h4>Explore</h4>
-      <a href="#home">Home</a>
-      <a href="#story">Our Story</a>
-      <a href="#gelato">Gelato</a>
-      <a href="#menu">Menu</a>
-      <a href="#locations">Locations</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#experience">Experience</a>
+      <a href="https://www.sorriso.am/menu">Menu</a>
+      <a href="https://www.sorriso.am/hy/about">Our Story</a>
     </div>
 
     <div class="footer-column">
-      <h4>Contact</h4>
+      <h4>Say Hello</h4>
       <p>+374 99 98 89 77</p>
       <p>info@sorriso.am</p>
-      <a href="https://www.sorriso.am/">Official Website</a>
-      <a href="https://www.instagram.com/">Instagram</a>
+      <a href="https://www.instagram.com/">Instagram ↗</a>
     </div>
 
   </div>
 
   <div class="footer-bottom">
-    <p>© 2026 Sorriso. All rights reserved.</p>
-    <p>Made with love in Yerevan.</p>
+    <span>© 2026 Sorriso. All rights reserved.</span>
+    <span>A little joy in every moment.</span>
   </div>
 </footer>
 
