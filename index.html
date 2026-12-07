@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,6 +306,8 @@ header {
 .intro-image {
   height: 550px;
   position: relative;
+  will-change: transform;
+  transform-origin: center top;
 }
 
 .intro-image img {
@@ -522,6 +523,8 @@ header {
 .gelato-image {
   height: 650px;
   position: relative;
+  will-change: transform;
+  transform-origin: center bottom;
 }
 
 .gelato-image img {
@@ -1095,7 +1098,7 @@ footer {
       </a>
     </div>
 
-    <div class="intro-image">
+    <div class="intro-image" id="introImage">
       <img src="https://static.wixstatic.com/media/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg/v1/fill/w_900%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg" alt="Sorriso atmosphere">
       <div class="image-note">The Sorriso experience</div>
     </div>
@@ -1234,7 +1237,7 @@ footer {
 <section class="gelato container" id="gelato">
   <div class="gelato-grid">
 
-    <div class="gelato-image">
+    <div class="gelato-image" id="gelatoImage">
       <img src="https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_980%2Ch_800%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg" alt="Sorriso gelato">
       <div class="gelato-stamp">Made<br>with love</div>
     </div>
@@ -1304,7 +1307,7 @@ footer {
       </p>
 
       <div class="story-quote">
-        “Sorriso” — a smile in every moment.
+        "Sorriso" — a smile in every moment.
       </div>
     </div>
 
@@ -1431,6 +1434,81 @@ footer {
 
   </div>
 </footer>
+
+<script>
+(function() {
+  const introImage = document.getElementById('introImage');
+  const gelatoImage = document.getElementById('gelatoImage');
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function updateScrollEffects() {
+    const vh = window.innerHeight;
+
+    // --- INTRO IMAGE: shrinks and moves up as it scrolls past ---
+    const introRect = introImage.getBoundingClientRect();
+    const introTop = introRect.top;
+    const introHeight = introRect.height;
+
+    // Progress: 0 when element top is at viewport bottom, 1 when element top is well above viewport top
+    const introScrollStart = vh; // element enters from bottom
+    const introScrollEnd = -introHeight * 0.5; // element has scrolled past
+    const introRawProgress = (introScrollStart - introTop) / (introScrollStart - introScrollEnd);
+    const introProgress = clamp(introRawProgress, 0, 1);
+    const introEased = easeOutCubic(introProgress);
+
+    // Scale from 1 down to 0.55
+    const introScale = 1 - (introEased * 0.45);
+    // Move upward
+    const introTranslateY = -(introEased * 100);
+
+    introImage.style.transform = `translateY(${introTranslateY}px) scale(${introScale})`;
+
+    // --- GELATO IMAGE: starts small and grows as it scrolls into view ---
+    const gelatoRect = gelatoImage.getBoundingClientRect();
+    const gelatoTop = gelatoRect.top;
+    const gelatoHeight = gelatoRect.height;
+
+    // Progress: 0 when element top is at viewport bottom (just entering), 1 when element is centered
+    const gelatoScrollStart = vh + gelatoHeight * 0.2; // starts growing before fully entering
+    const gelatoScrollEnd = vh * 0.25; // fully grown when near center
+    const gelatoRawProgress = (gelatoScrollStart - gelatoTop) / (gelatoScrollStart - gelatoScrollEnd);
+    const gelatoProgress = clamp(gelatoRawProgress, 0, 1);
+    const gelatoEased = easeOutCubic(gelatoProgress);
+
+    // Scale from 0.45 up to 1
+    const gelatoScale = 0.45 + (gelatoEased * 0.55);
+
+    gelatoImage.style.transform = `scale(${gelatoScale})`;
+  }
+
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        updateScrollEffects();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function() {
+    updateScrollEffects();
+  });
+
+  // Initial call
+  updateScrollEffects();
+})();
+</script>
 
 </body>
 </html>
