@@ -34,6 +34,14 @@ body {
   font-family: 'DM Sans', sans-serif;
 }
 
+/* Custom cursor — hide default on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -53,6 +61,115 @@ button {
 .container {
   width: min(1380px, 90%);
   margin: auto;
+}
+
+/* ============================
+   CUSTOM GLOWING CURSOR
+   ============================ */
+
+.cursor-dot,
+.cursor-ring,
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  will-change: transform;
+  mix-blend-mode: normal;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 10px 2px rgba(255, 255, 255, 0.9),
+    0 0 20px 4px rgba(232, 163, 126, 0.7),
+    0 0 35px 8px rgba(214, 107, 63, 0.45);
+  transform: translate(-50%, -50%);
+  transition: width .3s ease, height .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.cursor-ring {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid rgba(232, 163, 126, 0.75);
+  transform: translate(-50%, -50%);
+  transition:
+    width .35s cubic-bezier(0.23, 1, 0.32, 1),
+    height .35s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color .3s ease,
+    background .3s ease,
+    opacity .3s ease;
+  box-shadow:
+    0 0 18px rgba(232, 163, 126, 0.35),
+    inset 0 0 12px rgba(232, 163, 126, 0.15);
+  backdrop-filter: blur(1px);
+}
+
+.cursor-glow {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 163, 126, 0.28) 0%,
+    rgba(214, 107, 63, 0.15) 30%,
+    rgba(214, 107, 63, 0.05) 55%,
+    transparent 75%
+  );
+  transform: translate(-50%, -50%);
+  filter: blur(4px);
+  opacity: 0.9;
+  transition: opacity .4s ease, width .4s ease, height .4s ease;
+}
+
+/* Hover state — when over interactive elements */
+body.cursor-hover .cursor-dot {
+  width: 14px;
+  height: 14px;
+  background: #e8a37e;
+  box-shadow:
+    0 0 14px 4px rgba(232, 163, 126, 1),
+    0 0 28px 8px rgba(214, 107, 63, 0.8),
+    0 0 50px 14px rgba(214, 107, 63, 0.5);
+}
+
+body.cursor-hover .cursor-ring {
+  width: 72px;
+  height: 72px;
+  border-color: rgba(214, 107, 63, 0.95);
+  background: rgba(214, 107, 63, 0.08);
+  box-shadow:
+    0 0 30px rgba(214, 107, 63, 0.55),
+    inset 0 0 18px rgba(214, 107, 63, 0.25);
+}
+
+body.cursor-hover .cursor-glow {
+  width: 180px;
+  height: 180px;
+  opacity: 1;
+}
+
+/* Click state */
+body.cursor-click .cursor-ring {
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(232, 163, 126, 0.2);
+}
+
+body.cursor-click .cursor-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* Hide cursor when leaving window */
+body.cursor-hidden .cursor-dot,
+body.cursor-hidden .cursor-ring,
+body.cursor-hidden .cursor-glow {
+  opacity: 0;
 }
 
 /* HEADER */
@@ -323,6 +440,7 @@ header {
   font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
+  z-index: 3;
 }
 
 /* MARQUEE */
@@ -481,6 +599,7 @@ header {
   left: 0;
   width: 100%;
   padding: 30px;
+  z-index: 2;
 }
 
 .menu-card small {
@@ -547,6 +666,7 @@ header {
   font-size: 20px;
   line-height: 1.2;
   transform: rotate(-10deg);
+  z-index: 3;
 }
 
 .gelato-copy h2 {
@@ -609,6 +729,7 @@ header {
 
 .story-photo {
   height: 620px;
+  overflow: hidden;
 }
 
 .story-photo img {
@@ -682,13 +803,15 @@ header {
   inset: 0;
   background: linear-gradient(transparent 50%, rgba(0,0,0,.5));
   opacity: .7;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .gallery-item span {
   position: absolute;
   bottom: 20px;
   left: 20px;
-  z-index: 1;
+  z-index: 2;
   color: white;
   font-family: 'Playfair Display', serif;
   font-size: 21px;
@@ -809,7 +932,91 @@ footer {
   letter-spacing: 1px;
 }
 
-/* RESPONSIVE */
+/* ============================
+   3D TILT EFFECT
+   ============================ */
+
+.tilt-3d {
+  perspective: 1200px;
+  perspective-origin: center;
+  overflow: hidden;
+}
+
+.tilt-3d.tilt-subtle {
+  perspective: 2000px;
+}
+
+.tilt-3d .tilt-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.tilt-3d .tilt-inner img {
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  transform: translateZ(0);
+}
+
+.tilt-3d .tilt-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    circle at var(--shine-x, 50%) var(--shine-y, 50%),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.12) 25%,
+    transparent 60%
+  );
+  mix-blend-mode: overlay;
+}
+
+.tilt-3d .tilt-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  box-shadow:
+    inset 0 0 40px rgba(255, 255, 255, 0.08),
+    inset 0 0 80px rgba(0, 0, 0, 0.15);
+}
+
+.tilt-3d:hover .tilt-shine,
+.tilt-3d:hover .tilt-edge {
+  opacity: 1;
+}
+
+.tilt-3d:hover .tilt-inner {
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.35),
+    0 18px 36px -18px rgba(0, 0, 0, 0.25);
+}
+
+/* Floating idle animation */
+@keyframes floatIdle {
+  0%, 100% { transform: rotateX(0deg) rotateY(0deg) translateZ(0); }
+  25% { transform: rotateX(1.2deg) rotateY(-1.5deg) translateZ(4px); }
+  50% { transform: rotateX(-0.8deg) rotateY(1.2deg) translateZ(6px); }
+  75% { transform: rotateX(1deg) rotateY(1deg) translateZ(3px); }
+}
+
+.tilt-3d .tilt-inner.idle-float {
+  animation: floatIdle 8s ease-in-out infinite;
+}
+
+.tilt-3d:hover .tilt-inner.idle-float {
+  animation-play-state: paused;
+}
+
+/* Responsive */
 
 @media(max-width: 1000px) {
   .nav-links {
@@ -996,6 +1203,11 @@ footer {
     flex-direction: column;
     gap: 12px;
   }
+
+  /* Disable 3D on small screens for performance */
+  .tilt-3d .tilt-inner.idle-float {
+    animation: none;
+  }
 }
 
 @media(max-width: 420px) {
@@ -1015,6 +1227,11 @@ footer {
 </head>
 
 <body>
+
+<!-- Custom cursor elements -->
+<div class="cursor-glow"></div>
+<div class="cursor-ring"></div>
+<div class="cursor-dot"></div>
 
 <div class="top-line">
   A little moment of happiness · Since 2012 · Yerevan
@@ -1045,8 +1262,10 @@ footer {
 <!-- HERO -->
 
 <section class="hero" id="home">
-  <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2200&q=90" alt="Elegant cafe interior">
+  <div class="hero-bg tilt-3d tilt-subtle" data-intensity="4" data-no-shine="true">
+    <div class="tilt-inner idle-float">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2200&q=90" alt="Elegant cafe interior">
+    </div>
   </div>
 
   <div class="hero-content">
@@ -1098,8 +1317,12 @@ footer {
       </a>
     </div>
 
-    <div class="intro-image" id="introImage">
-      <img src="https://static.wixstatic.com/media/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg/v1/fill/w_900%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg" alt="Sorriso atmosphere">
+    <div class="intro-image tilt-3d" id="introImage" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg/v1/fill/w_900%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg" alt="Sorriso atmosphere">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <div class="image-note">The Sorriso experience</div>
     </div>
 
@@ -1142,8 +1365,12 @@ footer {
   <div class="experience-grid">
 
     <article class="experience-card">
-      <div class="experience-photo">
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Fresh coffee">
+      <div class="experience-photo tilt-3d" data-intensity="14">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Fresh coffee">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
       </div>
       <div class="card-caption">
         <h3>Slow mornings</h3>
@@ -1152,8 +1379,12 @@ footer {
     </article>
 
     <article class="experience-card">
-      <div class="experience-photo">
-        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85" alt="Delicious gelato">
+      <div class="experience-photo tilt-3d" data-intensity="14">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85" alt="Delicious gelato">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
       </div>
       <div class="card-caption">
         <h3>Sweet moments</h3>
@@ -1162,8 +1393,12 @@ footer {
     </article>
 
     <article class="experience-card">
-      <div class="experience-photo">
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared food">
+      <div class="experience-photo tilt-3d" data-intensity="14">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared food">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
       </div>
       <div class="card-caption">
         <h3>Made with care</h3>
@@ -1196,8 +1431,12 @@ footer {
 
     <div class="menu-grid">
 
-      <article class="menu-card">
-        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85" alt="Breakfast">
+      <article class="menu-card tilt-3d" data-intensity="10">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85" alt="Breakfast">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
         <div class="menu-card-content">
           <small>01 — Start your day</small>
           <h3>Breakfast</h3>
@@ -1205,8 +1444,12 @@ footer {
         </div>
       </article>
 
-      <article class="menu-card">
-        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Pasta">
+      <article class="menu-card tilt-3d" data-intensity="10">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Pasta">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
         <div class="menu-card-content">
           <small>02 — From our kitchen</small>
           <h3>Italian classics</h3>
@@ -1214,8 +1457,12 @@ footer {
         </div>
       </article>
 
-      <article class="menu-card">
-        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
+      <article class="menu-card tilt-3d" data-intensity="10">
+        <div class="tilt-inner">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
+          <div class="tilt-shine"></div>
+          <div class="tilt-edge"></div>
+        </div>
         <div class="menu-card-content">
           <small>03 — A sweet ending</small>
           <h3>Gelato & Desserts</h3>
@@ -1237,8 +1484,12 @@ footer {
 <section class="gelato container" id="gelato">
   <div class="gelato-grid">
 
-    <div class="gelato-image" id="gelatoImage">
-      <img src="https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_980%2Ch_800%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg" alt="Sorriso gelato">
+    <div class="gelato-image tilt-3d" id="gelatoImage" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_980%2Ch_800%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg" alt="Sorriso gelato">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <div class="gelato-stamp">Made<br>with love</div>
     </div>
 
@@ -1283,8 +1534,12 @@ footer {
 <section class="story" id="story">
   <div class="container story-grid">
 
-    <div class="story-photo">
-      <img src="https://static.wixstatic.com/media/03df2b_44875d185f4d4afd86aae4475a26391f~mv2.jpg/v1/fill/w_800%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/8e06dc9f-84b8-4515-9c2d-c41e2b19f66e_edi.jpg" alt="Sorriso story">
+    <div class="story-photo tilt-3d" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_44875d185f4d4afd86aae4475a26391f~mv2.jpg/v1/fill/w_800%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/8e06dc9f-84b8-4515-9c2d-c41e2b19f66e_edi.jpg" alt="Sorriso story">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
     </div>
 
     <div class="story-copy">
@@ -1327,38 +1582,66 @@ footer {
 
   <div class="gallery-grid">
 
-    <div class="gallery-item g1">
-      <img src="https://static.wixstatic.com/media/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg/v1/fill/w_1000%2Ch_900%2Cq_85/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg" alt="Sorriso drinks">
+    <div class="gallery-item g1 tilt-3d" data-intensity="8">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg/v1/fill/w_1000%2Ch_900%2Cq_85/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg" alt="Sorriso drinks">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Sip & Smile</span>
     </div>
 
-    <div class="gallery-item g2">
-      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85" alt="Coffee">
+    <div class="gallery-item g2 tilt-3d" data-intensity="10">
+      <div class="tilt-inner">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85" alt="Coffee">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Morning rituals</span>
     </div>
 
-    <div class="gallery-item g3">
-      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
+    <div class="gallery-item g3 tilt-3d" data-intensity="10">
+      <div class="tilt-inner">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Sweet discoveries</span>
     </div>
 
-    <div class="gallery-item g4">
-      <img src="https://static.wixstatic.com/media/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg/v1/fill/w_1000%2Ch_700%2Cq_85/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg" alt="Sorriso cafe">
+    <div class="gallery-item g4 tilt-3d" data-intensity="8">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg/v1/fill/w_1000%2Ch_700%2Cq_85/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg" alt="Sorriso cafe">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Our spaces</span>
     </div>
 
-    <div class="gallery-item g5">
-      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" alt="Fresh food">
+    <div class="gallery-item g5 tilt-3d" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" alt="Fresh food">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Fresh flavours</span>
     </div>
 
-    <div class="gallery-item g6">
-      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85" alt="Dessert">
+    <div class="gallery-item g6 tilt-3d" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85" alt="Dessert">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Little pleasures</span>
     </div>
 
-    <div class="gallery-item g7">
-      <img src="https://static.wixstatic.com/media/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg/v1/fill/w_800%2Ch_700%2Cq_85/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg" alt="Sorriso bar menu">
+    <div class="gallery-item g7 tilt-3d" data-intensity="12">
+      <div class="tilt-inner">
+        <img src="https://static.wixstatic.com/media/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg/v1/fill/w_800%2Ch_700%2Cq_85/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg" alt="Sorriso bar menu">
+        <div class="tilt-shine"></div>
+        <div class="tilt-edge"></div>
+      </div>
       <span>Signature moments</span>
     </div>
 
@@ -1368,8 +1651,10 @@ footer {
 <!-- VISIT -->
 
 <section class="visit" id="visit">
-  <div class="visit-bg">
-    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90" alt="Cafe atmosphere">
+  <div class="visit-bg tilt-3d tilt-subtle" data-intensity="3" data-no-shine="true">
+    <div class="tilt-inner idle-float">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90" alt="Cafe atmosphere">
+    </div>
   </div>
 
   <div class="visit-content">
@@ -1437,6 +1722,102 @@ footer {
 
 <script>
 (function() {
+  // =========================================
+  // CUSTOM GLOWING CURSOR
+  // =========================================
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if (!isTouchDevice) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    const glow = document.querySelector('.cursor-glow');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    // Current positions (for smooth lerp)
+    let dotX = mouseX, dotY = mouseY;
+    let ringX = mouseX, ringY = mouseY;
+    let glowX = mouseX, glowY = mouseY;
+
+    // Target positions for ring (slightly delayed)
+    let targetRingX = mouseX, targetRingY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Dot follows instantly (fast lerp)
+      // Ring and glow follow with delay
+      targetRingX = mouseX;
+      targetRingY = mouseY;
+
+      // Hide cursor-hidden state
+      document.body.classList.remove('cursor-hidden');
+    });
+
+    document.addEventListener('mouseenter', () => {
+      document.body.classList.remove('cursor-hidden');
+    });
+
+    document.addEventListener('mouseleave', () => {
+      document.body.classList.add('cursor-hidden');
+    });
+
+    // Hover detection on interactive elements
+    const hoverSelectors = 'a, button, .outline-btn, .light-btn, .text-link, .tilt-3d, .gallery-item, .experience-card, .menu-card, .gelato-point';
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(hoverSelectors)) {
+        document.body.classList.add('cursor-hover');
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(hoverSelectors)) {
+        const related = e.relatedTarget;
+        if (!related || !related.closest(hoverSelectors)) {
+          document.body.classList.remove('cursor-hover');
+        }
+      }
+    });
+
+    // Click effect
+    document.addEventListener('mousedown', () => {
+      document.body.classList.add('cursor-click');
+    });
+    document.addEventListener('mouseup', () => {
+      document.body.classList.remove('cursor-click');
+    });
+
+    // Animation loop
+    function animateCursor() {
+      // Dot follows mouse very closely
+      dotX += (mouseX - dotX) * 0.55;
+      dotY += (mouseY - dotY) * 0.55;
+      dot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
+
+      // Ring follows with smooth delay
+      ringX += (targetRingX - ringX) * 0.18;
+      ringY += (targetRingY - ringY) * 0.18;
+      ring.style.transform = `translate(${ringX - 21}px, ${ringY - 21}px)`;
+
+      // Glow follows with even more delay for dreamy trail
+      glowX += (targetRingX - glowX) * 0.1;
+      glowY += (targetRingY - glowY) * 0.1;
+      glow.style.transform = `translate(${glowX - 60}px, ${glowY - 60}px)`;
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+  } else {
+    // Hide cursor elements on touch devices
+    const cursorEls = document.querySelectorAll('.cursor-dot, .cursor-ring, .cursor-glow');
+    cursorEls.forEach(el => el.style.display = 'none');
+  }
+
+  // =========================================
+  // SCROLL ANIMATIONS (intro & gelato images)
+  // =========================================
   const introImage = document.getElementById('introImage');
   const gelatoImage = document.getElementById('gelatoImage');
 
@@ -1451,52 +1832,130 @@ footer {
   function updateScrollEffects() {
     const vh = window.innerHeight;
 
-    // --- INTRO IMAGE: shrinks and moves up as it scrolls past ---
+    // --- INTRO IMAGE ---
     const introRect = introImage.getBoundingClientRect();
     const introTop = introRect.top;
     const introHeight = introRect.height;
 
-    // Progress: 0 when element top is at viewport bottom, 1 when element top is well above viewport top
-    const introScrollStart = vh; // element enters from bottom
-    const introScrollEnd = -introHeight * 0.5; // element has scrolled past
+    const introScrollStart = vh;
+    const introScrollEnd = -introHeight * 0.5;
     const introRawProgress = (introScrollStart - introTop) / (introScrollStart - introScrollEnd);
     const introProgress = clamp(introRawProgress, 0, 1);
     const introEased = easeOutCubic(introProgress);
 
-    // Scale from 1 down to 0.55
     const introScale = 1 - (introEased * 0.45);
-    // Move upward
     const introTranslateY = -(introEased * 100);
 
     introImage.style.transform = `translateY(${introTranslateY}px) scale(${introScale})`;
 
-    // --- GELATO IMAGE: starts small and grows as it scrolls into view ---
+    // --- GELATO IMAGE ---
     const gelatoRect = gelatoImage.getBoundingClientRect();
     const gelatoTop = gelatoRect.top;
     const gelatoHeight = gelatoRect.height;
 
-    // Progress: 0 when element top is at viewport bottom (just entering), 1 when element is centered
-    const gelatoScrollStart = vh + gelatoHeight * 0.2; // starts growing before fully entering
-    const gelatoScrollEnd = vh * 0.25; // fully grown when near center
+    const gelatoScrollStart = vh + gelatoHeight * 0.2;
+    const gelatoScrollEnd = vh * 0.25;
     const gelatoRawProgress = (gelatoScrollStart - gelatoTop) / (gelatoScrollStart - gelatoScrollEnd);
     const gelatoProgress = clamp(gelatoRawProgress, 0, 1);
     const gelatoEased = easeOutCubic(gelatoProgress);
 
-    // Scale from 0.45 up to 1
     const gelatoScale = 0.45 + (gelatoEased * 0.55);
 
     gelatoImage.style.transform = `scale(${gelatoScale})`;
   }
 
-  let ticking = false;
+  // =========================================
+  // 3D TILT EFFECT
+  // =========================================
+  const tiltElements = document.querySelectorAll('.tilt-3d');
+
+  tiltElements.forEach(el => {
+    const intensity = parseFloat(el.dataset.intensity) || 12;
+    const noShine = el.dataset.noShine === 'true';
+    const inner = el.querySelector('.tilt-inner');
+    const shine = el.querySelector('.tilt-shine');
+
+    if (!inner) return;
+
+    let rafId = null;
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    function animateTilt() {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+
+      inner.style.transform =
+        `rotateX(${currentX}deg) rotateY(${currentY}deg) translateZ(10px) scale(1.02)`;
+
+      if (Math.abs(targetX - currentX) > 0.01 || Math.abs(targetY - currentY) > 0.01) {
+        rafId = requestAnimationFrame(animateTilt);
+      } else {
+        rafId = null;
+      }
+    }
+
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+
+      const cx = (x - 0.5) * 2;
+      const cy = (y - 0.5) * 2;
+
+      targetY = cx * intensity;
+      targetX = -cy * intensity;
+
+      if (shine && !noShine) {
+        shine.style.setProperty('--shine-x', `${x * 100}%`);
+        shine.style.setProperty('--shine-y', `${y * 100}%`);
+      }
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(animateTilt);
+      }
+    });
+
+    el.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(animateTilt);
+      }
+
+      setTimeout(() => {
+        if (Math.abs(targetX - currentX) < 0.1 && Math.abs(targetY - currentY) < 0.1) {
+          inner.style.transform = '';
+        }
+      }, 700);
+    });
+
+    el.addEventListener('mouseenter', () => {
+      if (inner.classList.contains('idle-float')) {
+        inner.style.animationPlayState = 'paused';
+      }
+    });
+
+    el.addEventListener('mouseleave', () => {
+      if (inner.classList.contains('idle-float')) {
+        inner.style.animationPlayState = 'running';
+      }
+    });
+  });
+
+  // =========================================
+  // SCROLL LISTENER
+  // =========================================
+  let scrollTicking = false;
 
   function onScroll() {
-    if (!ticking) {
+    if (!scrollTicking) {
       requestAnimationFrame(function() {
         updateScrollEffects();
-        ticking = false;
+        scrollTicking = false;
       });
-      ticking = true;
+      scrollTicking = true;
     }
   }
 
@@ -1505,7 +1964,6 @@ footer {
     updateScrollEffects();
   });
 
-  // Initial call
   updateScrollEffects();
 })();
 </script>
