@@ -172,6 +172,40 @@ body.cursor-hidden .cursor-glow {
   opacity: 0;
 }
 
+/* ============================
+   CURSOR-DRIVEN ENLARGEMENT
+   Elements grow when cursor hovers them
+   ============================ */
+
+.cursor-enlarge {
+  transition:
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.cursor-enlarge.is-hovered {
+  transform: scale(1.06);
+  z-index: 5;
+  position: relative;
+}
+
+.cursor-enlarge.cursor-enlarge-strong.is-hovered {
+  transform: scale(1.12);
+}
+
+.cursor-enlarge.cursor-enlarge-soft.is-hovered {
+  transform: scale(1.03);
+}
+
+.cursor-enlarge.cursor-enlarge-text.is-hovered {
+  transform: scale(1.08) translateX(4px);
+}
+
+.cursor-enlarge.is-hovered img {
+  transform: scale(1.04);
+}
+
 /* HEADER */
 
 .top-line {
@@ -1208,6 +1242,14 @@ footer {
   .tilt-3d .tilt-inner.idle-float {
     animation: none;
   }
+
+  /* Disable cursor enlargement on touch */
+  .cursor-enlarge.is-hovered,
+  .cursor-enlarge.cursor-enlarge-strong.is-hovered,
+  .cursor-enlarge.cursor-enlarge-soft.is-hovered,
+  .cursor-enlarge.cursor-enlarge-text.is-hovered {
+    transform: none;
+  }
 }
 
 @media(max-width: 420px) {
@@ -1239,20 +1281,20 @@ footer {
 
 <header>
   <nav class="navbar">
-    <a href="#home" class="logo">SORRISO<span>.</span></a>
+    <a href="#home" class="logo cursor-enlarge cursor-enlarge-soft">SORRISO<span>.</span></a>
 
     <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#story">Our Story</a>
-      <a href="#menu">The Menu</a>
-      <a href="#gelato">Gelato</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#visit">Visit Us</a>
+      <a href="#home" class="cursor-enlarge cursor-enlarge-text">Home</a>
+      <a href="#story" class="cursor-enlarge cursor-enlarge-text">Our Story</a>
+      <a href="#menu" class="cursor-enlarge cursor-enlarge-text">The Menu</a>
+      <a href="#gelato" class="cursor-enlarge cursor-enlarge-text">Gelato</a>
+      <a href="#gallery" class="cursor-enlarge cursor-enlarge-text">Gallery</a>
+      <a href="#visit" class="cursor-enlarge cursor-enlarge-text">Visit Us</a>
     </div>
 
     <div class="nav-right">
       <span class="nav-small">Yerevan, Armenia</span>
-      <a href="#menu" class="outline-btn">Discover</a>
+      <a href="#menu" class="outline-btn cursor-enlarge">Discover</a>
     </div>
   </nav>
 </header>
@@ -1283,7 +1325,7 @@ footer {
         sweetest moments. Welcome to the world of Sorriso.
       </p>
 
-      <a href="#experience" class="light-btn">Discover Sorriso ↗</a>
+      <a href="#experience" class="light-btn cursor-enlarge">Discover Sorriso ↗</a>
     </div>
   </div>
 </section>
@@ -1312,12 +1354,12 @@ footer {
         reason to smile at Sorriso.
       </p>
 
-      <a href="#story" class="text-link">
+      <a href="#story" class="text-link cursor-enlarge cursor-enlarge-text">
         Discover our story <span>↗</span>
       </a>
     </div>
 
-    <div class="intro-image tilt-3d" id="introImage" data-intensity="12">
+    <div class="intro-image tilt-3d cursor-enlarge cursor-enlarge-strong" id="introImage" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg/v1/fill/w_900%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_b1a1ed783b9e44638fbc5c2a4f5050a5~mv2.jpeg" alt="Sorriso atmosphere">
         <div class="tilt-shine"></div>
@@ -1364,7 +1406,7 @@ footer {
 
   <div class="experience-grid">
 
-    <article class="experience-card">
+    <article class="experience-card cursor-enlarge">
       <div class="experience-photo tilt-3d" data-intensity="14">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Fresh coffee">
@@ -1378,7 +1420,7 @@ footer {
       </div>
     </article>
 
-    <article class="experience-card">
+    <article class="experience-card cursor-enlarge">
       <div class="experience-photo tilt-3d" data-intensity="14">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85" alt="Delicious gelato">
@@ -1392,7 +1434,7 @@ footer {
       </div>
     </article>
 
-    <article class="experience-card">
+    <article class="experience-card cursor-enlarge">
       <div class="experience-photo tilt-3d" data-intensity="14">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared food">
@@ -1431,7 +1473,7 @@ footer {
 
     <div class="menu-grid">
 
-      <article class="menu-card tilt-3d" data-intensity="10">
+      <article class="menu-card tilt-3d cursor-enlarge" data-intensity="10">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85" alt="Breakfast">
           <div class="tilt-shine"></div>
@@ -1444,7 +1486,7 @@ footer {
         </div>
       </article>
 
-      <article class="menu-card tilt-3d" data-intensity="10">
+      <article class="menu-card tilt-3d cursor-enlarge" data-intensity="10">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Pasta">
           <div class="tilt-shine"></div>
@@ -1457,7 +1499,7 @@ footer {
         </div>
       </article>
 
-      <article class="menu-card tilt-3d" data-intensity="10">
+      <article class="menu-card tilt-3d cursor-enlarge" data-intensity="10">
         <div class="tilt-inner">
           <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
           <div class="tilt-shine"></div>
@@ -1473,7 +1515,7 @@ footer {
     </div>
 
     <div class="menu-footer">
-      <a href="#visit" class="outline-btn">Explore the Sorriso experience ↗</a>
+      <a href="#visit" class="outline-btn cursor-enlarge">Explore the Sorriso experience ↗</a>
     </div>
 
   </div>
@@ -1484,7 +1526,7 @@ footer {
 <section class="gelato container" id="gelato">
   <div class="gelato-grid">
 
-    <div class="gelato-image tilt-3d" id="gelatoImage" data-intensity="12">
+    <div class="gelato-image tilt-3d cursor-enlarge cursor-enlarge-strong" id="gelatoImage" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg/v1/fill/w_980%2Ch_800%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/03df2b_c08ad8bd05004e57905839b8d1391452~mv2.jpg" alt="Sorriso gelato">
         <div class="tilt-shine"></div>
@@ -1509,17 +1551,17 @@ footer {
       </p>
 
       <div class="gelato-points">
-        <div class="gelato-point">
+        <div class="gelato-point cursor-enlarge cursor-enlarge-text">
           <h4>Made in our kitchen</h4>
           <span>↗</span>
         </div>
 
-        <div class="gelato-point">
+        <div class="gelato-point cursor-enlarge cursor-enlarge-text">
           <h4>120+ flavours</h4>
           <span>↗</span>
         </div>
 
-        <div class="gelato-point">
+        <div class="gelato-point cursor-enlarge cursor-enlarge-text">
           <h4>Something for everyone</h4>
           <span>↗</span>
         </div>
@@ -1534,7 +1576,7 @@ footer {
 <section class="story" id="story">
   <div class="container story-grid">
 
-    <div class="story-photo tilt-3d" data-intensity="12">
+    <div class="story-photo tilt-3d cursor-enlarge cursor-enlarge-strong" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_44875d185f4d4afd86aae4475a26391f~mv2.jpg/v1/fill/w_800%2Ch_1100%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/8e06dc9f-84b8-4515-9c2d-c41e2b19f66e_edi.jpg" alt="Sorriso story">
         <div class="tilt-shine"></div>
@@ -1582,7 +1624,7 @@ footer {
 
   <div class="gallery-grid">
 
-    <div class="gallery-item g1 tilt-3d" data-intensity="8">
+    <div class="gallery-item g1 tilt-3d cursor-enlarge" data-intensity="8">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg/v1/fill/w_1000%2Ch_900%2Cq_85/03df2b_d9cc936b10a64d6b891eb9edf281a39a~mv2.jpg" alt="Sorriso drinks">
         <div class="tilt-shine"></div>
@@ -1591,7 +1633,7 @@ footer {
       <span>Sip & Smile</span>
     </div>
 
-    <div class="gallery-item g2 tilt-3d" data-intensity="10">
+    <div class="gallery-item g2 tilt-3d cursor-enlarge" data-intensity="10">
       <div class="tilt-inner">
         <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85" alt="Coffee">
         <div class="tilt-shine"></div>
@@ -1600,7 +1642,7 @@ footer {
       <span>Morning rituals</span>
     </div>
 
-    <div class="gallery-item g3 tilt-3d" data-intensity="10">
+    <div class="gallery-item g3 tilt-3d cursor-enlarge" data-intensity="10">
       <div class="tilt-inner">
         <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Gelato">
         <div class="tilt-shine"></div>
@@ -1609,7 +1651,7 @@ footer {
       <span>Sweet discoveries</span>
     </div>
 
-    <div class="gallery-item g4 tilt-3d" data-intensity="8">
+    <div class="gallery-item g4 tilt-3d cursor-enlarge" data-intensity="8">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg/v1/fill/w_1000%2Ch_700%2Cq_85/03df2b_ff67df078043444e84f60db000da9e75~mv2.jpg" alt="Sorriso cafe">
         <div class="tilt-shine"></div>
@@ -1618,7 +1660,7 @@ footer {
       <span>Our spaces</span>
     </div>
 
-    <div class="gallery-item g5 tilt-3d" data-intensity="12">
+    <div class="gallery-item g5 tilt-3d cursor-enlarge" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" alt="Fresh food">
         <div class="tilt-shine"></div>
@@ -1627,7 +1669,7 @@ footer {
       <span>Fresh flavours</span>
     </div>
 
-    <div class="gallery-item g6 tilt-3d" data-intensity="12">
+    <div class="gallery-item g6 tilt-3d cursor-enlarge" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85" alt="Dessert">
         <div class="tilt-shine"></div>
@@ -1636,7 +1678,7 @@ footer {
       <span>Little pleasures</span>
     </div>
 
-    <div class="gallery-item g7 tilt-3d" data-intensity="12">
+    <div class="gallery-item g7 tilt-3d cursor-enlarge" data-intensity="12">
       <div class="tilt-inner">
         <img src="https://static.wixstatic.com/media/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg/v1/fill/w_800%2Ch_700%2Cq_85/03df2b_59217327812c48728e0fc6f7513d22ea~mv2.jpg" alt="Sorriso bar menu">
         <div class="tilt-shine"></div>
@@ -1667,7 +1709,7 @@ footer {
       and leave with a little more happiness.
     </p>
 
-    <a href="#footer" class="light-btn">Find your Sorriso ↗</a>
+    <a href="#footer" class="light-btn cursor-enlarge">Find your Sorriso ↗</a>
   </div>
 </section>
 
@@ -1690,10 +1732,10 @@ footer {
 
       <div class="footer-column">
         <h4>Explore</h4>
-        <a href="#story">Our Story</a>
-        <a href="#menu">The Menu</a>
-        <a href="#gelato">Gelato</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#story" class="cursor-enlarge cursor-enlarge-text">Our Story</a>
+        <a href="#menu" class="cursor-enlarge cursor-enlarge-text">The Menu</a>
+        <a href="#gelato" class="cursor-enlarge cursor-enlarge-text">Gelato</a>
+        <a href="#gallery" class="cursor-enlarge cursor-enlarge-text">Gallery</a>
       </div>
 
       <div class="footer-column">
@@ -1705,9 +1747,9 @@ footer {
 
       <div class="footer-column">
         <h4>Say hello</h4>
-        <a href="tel:+37499988977">+374 99 98 89 77</a>
-        <a href="mailto:info@sorriso.am">info@sorriso.am</a>
-        <a href="#gallery">Follow our story</a>
+        <a href="tel:+37499988977" class="cursor-enlarge cursor-enlarge-text">+374 99 98 89 77</a>
+        <a href="mailto:info@sorriso.am" class="cursor-enlarge cursor-enlarge-text">info@sorriso.am</a>
+        <a href="#gallery" class="cursor-enlarge cursor-enlarge-text">Follow our story</a>
       </div>
 
     </div>
@@ -1735,23 +1777,17 @@ footer {
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
 
-    // Current positions (for smooth lerp)
     let dotX = mouseX, dotY = mouseY;
     let ringX = mouseX, ringY = mouseY;
     let glowX = mouseX, glowY = mouseY;
 
-    // Target positions for ring (slightly delayed)
     let targetRingX = mouseX, targetRingY = mouseY;
 
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      // Dot follows instantly (fast lerp)
-      // Ring and glow follow with delay
       targetRingX = mouseX;
       targetRingY = mouseY;
-
-      // Hide cursor-hidden state
       document.body.classList.remove('cursor-hidden');
     });
 
@@ -1761,24 +1797,6 @@ footer {
 
     document.addEventListener('mouseleave', () => {
       document.body.classList.add('cursor-hidden');
-    });
-
-    // Hover detection on interactive elements
-    const hoverSelectors = 'a, button, .outline-btn, .light-btn, .text-link, .tilt-3d, .gallery-item, .experience-card, .menu-card, .gelato-point';
-
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverSelectors)) {
-        document.body.classList.add('cursor-hover');
-      }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverSelectors)) {
-        const related = e.relatedTarget;
-        if (!related || !related.closest(hoverSelectors)) {
-          document.body.classList.remove('cursor-hover');
-        }
-      }
     });
 
     // Click effect
@@ -1791,17 +1809,14 @@ footer {
 
     // Animation loop
     function animateCursor() {
-      // Dot follows mouse very closely
       dotX += (mouseX - dotX) * 0.55;
       dotY += (mouseY - dotY) * 0.55;
       dot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
 
-      // Ring follows with smooth delay
       ringX += (targetRingX - ringX) * 0.18;
       ringY += (targetRingY - ringY) * 0.18;
       ring.style.transform = `translate(${ringX - 21}px, ${ringY - 21}px)`;
 
-      // Glow follows with even more delay for dreamy trail
       glowX += (targetRingX - glowX) * 0.1;
       glowY += (targetRingY - glowY) * 0.1;
       glow.style.transform = `translate(${glowX - 60}px, ${glowY - 60}px)`;
@@ -1810,10 +1825,28 @@ footer {
     }
     animateCursor();
   } else {
-    // Hide cursor elements on touch devices
     const cursorEls = document.querySelectorAll('.cursor-dot, .cursor-ring, .cursor-glow');
     cursorEls.forEach(el => el.style.display = 'none');
   }
+
+  // =========================================
+  // CURSOR-DRIVEN ELEMENT ENLARGEMENT
+  // Detects mouseover on elements with .cursor-enlarge
+  // and adds .is-hovered class for scale effect
+  // =========================================
+  const enlargeTargets = document.querySelectorAll('.cursor-enlarge');
+
+  enlargeTargets.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      el.classList.add('is-hovered');
+      document.body.classList.add('cursor-hover');
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.classList.remove('is-hovered');
+      document.body.classList.remove('cursor-hover');
+    });
+  });
 
   // =========================================
   // SCROLL ANIMATIONS (intro & gelato images)
@@ -1846,7 +1879,10 @@ footer {
     const introScale = 1 - (introEased * 0.45);
     const introTranslateY = -(introEased * 100);
 
-    introImage.style.transform = `translateY(${introTranslateY}px) scale(${introScale})`;
+    // Compose with cursor-enlarge scale if hovered
+    const isIntroHovered = introImage.classList.contains('is-hovered');
+    const hoverScale = isIntroHovered ? 1.12 : 1;
+    introImage.style.transform = `translateY(${introTranslateY}px) scale(${introScale * hoverScale})`;
 
     // --- GELATO IMAGE ---
     const gelatoRect = gelatoImage.getBoundingClientRect();
@@ -1860,8 +1896,9 @@ footer {
     const gelatoEased = easeOutCubic(gelatoProgress);
 
     const gelatoScale = 0.45 + (gelatoEased * 0.55);
-
-    gelatoImage.style.transform = `scale(${gelatoScale})`;
+    const isGelatoHovered = gelatoImage.classList.contains('is-hovered');
+    const gelatoHoverScale = isGelatoHovered ? 1.12 : 1;
+    gelatoImage.style.transform = `scale(${gelatoScale * gelatoHoverScale})`;
   }
 
   // =========================================
